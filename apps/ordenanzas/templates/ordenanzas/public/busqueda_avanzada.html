@@ -1,0 +1,154 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block contenido_estilo1 %}
+
+<!-- Hero Section para Búsqueda Avanzada -->
+<div class="hero-advanced">
+    <div class="hero-advanced-overlay"></div>
+    <div class="hero-advanced-content">
+        <div class="hero-badge">
+            <i class="fas fa-search-plus"></i> Búsqueda Avanzada
+        </div>
+        <h1 class="hero-title">Encuentra la ordenanza que <span class="highlight">necesitas</span></h1>
+        <p class="hero-description">
+            Utiliza los filtros avanzados para realizar búsquedas más precisas y encontrar rápidamente la información que buscas.
+        </p>
+    </div>
+</div>
+
+<!-- Formulario de Búsqueda Avanzada -->
+<section class="advanced-search-section">
+    <div class="container-advanced">
+        <div class="search-card">
+            <div class="search-header">
+                <i class="fas fa-sliders-h"></i>
+                <h2>Filtros de Búsqueda</h2>
+                <p>Completa los campos que desees utilizar para refinar tu búsqueda</p>
+            </div>
+            
+            <form id="formBusquedaAvanzada" action="{% url 'resultados' %}" method="get">
+                <div class="form-grid">
+                    <!-- Columna izquierda -->
+                    <div class="form-column">
+                        <div class="input-group">
+                            <label for="numero">
+                                <i class="fas fa-hashtag"></i>
+                                Número de Ordenanza
+                            </label>
+                            <input type="text" id="numero" name="numero" 
+                                   placeholder="Ej: 2224, 1234" 
+                                   autocomplete="off">
+                            <span class="input-hint">Ingresa el número exacto o parte de él</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="descripcion">
+                                <i class="fas fa-align-left"></i>
+                                Tema / Descripción
+                            </label>
+                            <textarea id="descripcion" name="descripcion" 
+                                      placeholder="Ej: uso de plásticos, licencia comercial, tasa municipal..."
+                                      rows="4"></textarea>
+                            <span class="input-hint">Busca palabras clave en el contenido de la ordenanza</span>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha -->
+                    <div class="form-column">
+                        <div class="input-group">
+                            <label for="categoria">
+                                <i class="fas fa-tag"></i>
+                                Categoría
+                            </label>
+                            <select id="categoria" name="categoria">
+                                <option value="">-- Todas las categorías --</option>
+                                {% for cat in categorias %}
+                                    <option value="{{ cat.id }}">{{ cat.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                            <span class="input-hint">Filtra por tipo de ordenanza</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="anio">
+                                <i class="fas fa-calendar-alt"></i>
+                                Año de Sanción
+                            </label>
+                            <input type="text" id="anio" name="anio" 
+                                   placeholder="Ej: 2024, 2025" 
+                                   maxlength="4"
+                                   pattern="[0-9]{4}"
+                                   autocomplete="off">
+                            <span class="input-hint">Ingresa un año válido (4 dígitos)</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="estado">
+                                <i class="fas fa-check-circle"></i>
+                                Estado
+                            </label>
+                            <select id="estado" name="estado">
+                                <option value="">-- Todos los estados --</option>
+                                <option value="vigente">✓ Vigente</option>
+                                <option value="no_vigente">✗ No Vigente</option>
+                            </select>
+                            <span class="input-hint">Selecciona si quieres ver ordenanzas vigentes o no</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="btnBuscar" class="btn-primary" disabled>
+                        <i class="fas fa-search"></i>
+                        <span>Buscar Ordenanzas</span>
+                    </button>
+                    <button type="reset" id="btnLimpiar" class="btn-secondary">
+                        <i class="fas fa-undo-alt"></i>
+                        <span>Limpiar Filtros</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Sección de consejos para búsqueda -->
+<section class="tips-section">
+    <div class="container-advanced">
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3>Consejo #1</h3>
+                <p>Usa palabras clave específicas relacionadas con el tema que buscas para obtener resultados más precisos.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Consejo #2</h3>
+                <p>Combina filtros como categoría y año para acotar aún más tu búsqueda.</p>
+            </div>
+            <div class="tip-card">
+                <div class="tip-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Consejo #3</h3>
+                <p>Si no encuentras lo que buscas, intenta con términos más generales o sinónimos.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/busqueda_avanzada.css' %}">
+
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="{% static 'js/busqueda-avanzada.js' %}"></script>
+{% endblock %}

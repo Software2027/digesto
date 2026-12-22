@@ -1,0 +1,31 @@
+{% load static %}
+<header class="header-admin">
+    <div class="header-top">
+        <div class="header-top-content">
+            <i class="fas fa-user-circle"></i>
+            <span>Usuario: {{ request.user.nombre|default:request.user.email }}</span>
+        </div>
+    </div>
+    <div class="header-main">
+        <div class="header-logo">
+            <img src="{% static 'IMG/Logo_Iso_color.png' %}" alt="Logo">
+            <div class="header-title">
+                <h2>Panel de Administración</h2>
+                <p>Gestión de Ordenanzas Municipales</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="{% url 'logout' %}" class="logout-btn" id="logout-link">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Cerrar Sesión</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+{% block scripts_extra %}
+    <script src="{% static 'js/menu-panel.js' %}"></script>
+{% endblock %}

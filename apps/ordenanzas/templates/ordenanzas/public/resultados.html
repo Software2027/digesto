@@ -1,0 +1,222 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+
+{% block contenido_estilo1 %}
+
+<!-- Hero Section para Resultados -->
+<div class="hero-results">
+    <div class="hero-results-overlay"></div>
+    <div class="hero-results-content">
+        <div class="hero-badge">
+            <i class="fas fa-search"></i> Resultados de búsqueda
+        </div>
+        <h1 class="hero-title">
+            {% if page_obj.object_list %}
+                Encontramos <span class="highlight">{{ page_obj.paginator.count }}</span> ordenanza{{ page_obj.paginator.count|pluralize }}
+            {% else %}
+                No se encontraron resultados
+            {% endif %}
+        </h1>
+    </div>
+</div>
+
+<!-- Sección de Resultados -->
+<section class="results-section">
+    <div class="container-results">
+        
+        {% if page_obj.object_list %}
+        
+        <!-- Estadísticas rápidas -->
+        <div class="results-stats">
+            <div class="stat-card-results">
+                <i class="fas fa-file-alt"></i>
+                <div class="stat-info">
+                    <span class="stat-number">{{ page_obj.paginator.count }}</span>
+                    <span class="stat-label">Ordenanzas encontradas</span>
+                </div>
+            </div>
+            <div class="stat-card-results">
+                <i class="fas fa-chart-line"></i>
+                <div class="stat-info">
+                    <span class="stat-number">{{ page_obj.number }}</span>
+                    <span class="stat-label">Página actual</span>
+                </div>
+            </div>
+            <div class="stat-card-results">
+                <i class="fas fa-layer-group"></i>
+                <div class="stat-info">
+                    <span class="stat-number">{{ page_obj.paginator.num_pages }}</span>
+                    <span class="stat-label">Total de páginas</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lista de ordenanzas -->
+        <div class="ordenanzas-grid">
+            {% for ordenanza in page_obj %}
+            <div class="ordenanza-card" data-id="{{ ordenanza.id }}">
+                <div class="card-header">
+                    <div class="ordenanza-number">
+                        <i class="fas fa-gavel"></i>
+                        <h3>
+                            Ordenanza N° 
+                            {% if ordenanza.categoria %}
+                                {% if ordenanza.fecha_modificacion %}
+                                    {{ ordenanza.numero }}/{{ ordenanza.fecha_modificacion.year }}
+                                {% else %}
+                                    {{ ordenanza.numero }}/{{ ordenanza.fecha_publicacion.year }}
+                                {% endif %}
+                            {% else %}
+                                {{ ordenanza.numero }}/{{ ordenanza.fecha_publicacion.year }}
+                            {% endif %}
+                        </h3>
+                    </div>
+                    <div class="estado-badge">
+                        {% if ordenanza.vigente %}
+                            <span class="estado-vigente">
+                                <i class="fas fa-check-circle"></i> Vigente
+                            </span>
+                        {% else %}
+                            <span class="estado-no-vigente">
+                                <i class="fas fa-times-circle"></i> No Vigente
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="card-category">
+                    <i class="fas fa-tag"></i>
+                    <span>{{ ordenanza.categoria.nombre|default:"Sin categoría" }}</span>
+                </div>
+                
+                <div class="card-title">
+                    <h4>{{ ordenanza.titulo }}</h4>
+                </div>
+                
+                <div class="card-description">
+                    <p>{{ ordenanza.descripcion|truncatechars:150 }}</p>
+                </div>
+                
+                <div class="card-footer">
+                    <div class="card-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>
+                            {% if ordenanza.fecha_modificacion %}
+                                Modificada: {{ ordenanza.fecha_modificacion|date:"d/m/Y" }}
+                            {% else %}
+                                Sancionada: {{ ordenanza.fecha_publicacion|date:"d/m/Y" }}
+                            {% endif %}
+                        </span>
+                    </div>
+                    <a href="{% url 'ordenanza' ordenanza.id %}" class="btn-ver-detalle">
+                        <span>Ver detalles</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Paginación Mejorada -->
+        <div class="pagination-container">
+            <div class="pagination-info">
+                Mostrando {{ page_obj.start_index }} - {{ page_obj.end_index }} de {{ page_obj.paginator.count }} ordenanzas
+            </div>
+            
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    <a href="?q={{ query }}&estado={{ estado }}&numero={{ numero }}&descripcion={{ descripcion }}&categoria={{ categoria_id }}&anio={{ anio }}&page={{ page_obj.previous_page_number }}" class="page-link prev">
+                        <i class="fas fa-chevron-left"></i> Anterior
+                    </a>
+                {% endif %}
+                
+                <div class="page-numbers">
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if num == page_obj.number %}
+                            <span class="page-number active">{{ num }}</span>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <a href="?q={{ query }}&estado={{ estado }}&numero={{ numero }}&descripcion={{ descripcion }}&categoria={{ categoria_id }}&anio={{ anio }}&page={{ num }}" class="page-number">{{ num }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if page_obj.paginator.num_pages > page_obj.number|add:'3' %}
+                        <span class="page-number dots">...</span>
+                        <a href="?q={{ query }}&estado={{ estado }}&numero={{ numero }}&descripcion={{ descripcion }}&categoria={{ categoria_id }}&anio={{ anio }}&page={{ page_obj.paginator.num_pages }}" class="page-number">{{ page_obj.paginator.num_pages }}</a>
+                    {% endif %}
+                </div>
+                
+                {% if page_obj.has_next %}
+                    <a href="?q={{ query }}&estado={{ estado }}&numero={{ numero }}&descripcion={{ descripcion }}&categoria={{ categoria_id }}&anio={{ anio }}&page={{ page_obj.next_page_number }}" class="page-link next">
+                        Siguiente <i class="fas fa-chevron-right"></i>
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% else %}
+        
+        <!-- Mensaje de no resultados -->
+        <div class="no-results">
+            <div class="no-results-icon">
+                <i class="fas fa-search"></i>
+            </div>
+            <h3>No se encontraron ordenanzas</h3>
+            <p>No encontramos resultados para los criterios de búsqueda seleccionados.</p>
+            <div class="no-results-suggestions">
+                <h4>Sugerencias:</h4>
+                <ul>
+                    <li><i class="fas fa-check"></i> Revisa que los términos estén bien escritos</li>
+                    <li><i class="fas fa-check"></i> Prueba con palabras más generales</li>
+                    <li><i class="fas fa-check"></i> Utiliza menos filtros para ampliar la búsqueda</li>
+                    <li><i class="fas fa-check"></i> Intenta con la <a href="{% url 'busqueda_avanzada' %}">búsqueda avanzada</a></li>
+                </ul>
+            </div>
+            <div class="no-results-actions">
+                <a href="{% url 'inicio' %}" class="btn-primary">
+                    <i class="fas fa-home"></i> Volver al inicio
+                </a>
+                <a href="{% url 'busqueda_avanzada' %}" class="btn-secondary">
+                    <i class="fas fa-search-plus"></i> Búsqueda avanzada
+                </a>
+            </div>
+        </div>
+        
+        {% endif %}
+        
+    </div>
+</section>
+
+{% endblock %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/resultados.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animación de entrada para las tarjetas
+        const cards = document.querySelectorAll('.ordenanza-card');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.05}s`;
+            card.classList.add('animate');
+        });
+        
+        // Función para navegar al hacer clic en la tarjeta
+        const ordenanzaCards = document.querySelectorAll('.ordenanza-card');
+        ordenanzaCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Evitar que se active al hacer clic en el botón
+                if (!e.target.closest('.btn-ver-detalle')) {
+                    const link = this.querySelector('.btn-ver-detalle');
+                    if (link) {
+                        window.location.href = link.href;
+                    }
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

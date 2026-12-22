@@ -1,0 +1,216 @@
+/* Asegurar que la página ocupe toda la altura */
+html, body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #E8E8E8;
+    overflow-x: hidden;
+}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+
+a {
+    text-decoration: none;
+}
+
+/* Contenedor principal */
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Asegurar que el contenido principal ocupe el espacio disponible */
+.contenido-estilo1 {
+    flex: 1;
+}
+
+/* Footer siempre abajo */
+.footer-estilo1 {
+    background-color: #338C33;
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    width: 100%;
+    margin-top: auto;
+}
+
+.btn-volver {
+    display: inline-block;
+    padding: 5px 5px;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-volver:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.btn-volver:hover .logo-img {
+    content: url("../IMG/flecha-correcta.png"); 
+}
+
+
+
+.conteiner-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn {
+    display: block;
+    padding: 0.8rem 2rem;
+    background-color: #338C33;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #2a7a2a;
+}
+
+
+.input-crear[type="file"]::file-selector-button {
+    background-color: #ffffff;
+    color: #338C33;
+    border: 2px solid #338C33;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.input-crear[type="file"]::file-selector-button:hover {
+    background-color: #338C33;
+    color: white;
+}
+
+
+.estado-vigente {
+    color: green;
+    font-weight: bold;
+    padding: 5px;
+    border: 1px solid #338C33;
+    border-radius: 5px;
+}
+
+.estado-no-vigente {
+    color: red;
+    font-weight: bold;
+    padding: 5px;
+    border: 1px solid red;
+    border-radius: 5px;
+}
+
+/* Estilos para Paginación */
+
+.paginacion {
+    margin-top: 20px;
+    text-align: center;
+}
+.paginacion a, .paginacion strong {
+    display: inline-block;
+    margin: 0 5px;
+    padding: 6px 12px;
+    text-decoration: none;
+    border: 1px solid #338C33;
+    border-radius: 4px;
+    color: #338C33;
+    background-color: #fff;
+}
+.paginacion strong {
+    background-color: #338C33;
+    color: #fff;
+    border-color: #333;
+}
+.paginacion a:hover {
+    background-color: #338C33;
+    color: #fff;
+}
+
+.archivo-actual{
+    color: #338C33;
+    font-size: 1rem;
+    padding: 5px;
+}
+
+.ver-archivo{
+    color: red;
+}
+
+/* Estilo para boton deshabilitado*/
+
+#btnBuscar:disabled {
+    position: relative;
+    cursor: not-allowed;
+    opacity: 0.6; 
+}
+
+#btnBuscar:disabled::after {
+    content: "Ingresá una palabra";
+    position: absolute;
+    top: -2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#btnBuscar:disabled:hover::after {
+    opacity: 1;
+}
+
+
+
+@media (max-width: 600px) {
+    .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .btn-volver {
+        font-size: 0.9rem;
+    }
+
+    .paginacion a, .paginacion strong {
+        padding: 5px 8px;
+        font-size: 0.9rem;
+        margin: 0 3px;
+    }
+
+    .archivo-actual {
+        font-size: 0.9rem;
+    }
+
+    .input-crear {
+        font-size: 0.9rem;
+        padding: 6px;
+    }
+}

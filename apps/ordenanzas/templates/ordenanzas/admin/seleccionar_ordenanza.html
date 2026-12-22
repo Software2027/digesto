@@ -1,0 +1,258 @@
+{% extends "base/base_estilo3.html" %}
+{% load static %}
+
+{% block contenido_estilo1 %}
+{% include 'mensajes.html' %}
+
+<!-- Hero Section -->
+<div class="hero-seleccionar">
+    <div class="hero-seleccionar-overlay"></div>
+    <div class="hero-seleccionar-content">
+        <div class="hero-badge">
+            <i class="fas fa-edit"></i> Panel de Administración
+        </div>
+        <h1 class="hero-title">
+            Seleccionar <span class="highlight">Ordenanza</span>
+        </h1>
+        <p class="hero-description">
+            Elige la ordenanza que deseas modificar y selecciona la acción a realizar
+        </p>
+    </div>
+</div>
+
+<!-- Formulario de Selección -->
+<section class="selection-section">
+    <div class="container-selection">
+        <div class="selection-card">
+            <div class="selection-header">
+                <div class="selection-icon">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <h2>Gestión de Ordenanzas</h2>
+                <p>Selecciona una ordenanza y elige qué acción deseas realizar</p>
+            </div>
+
+            <form method="get" action="{% url 'seleccionar_ordenanza' %}" id="selectionForm">
+                <div class="form-group">
+                    <label for="select-ordenanza">
+                        <i class="fas fa-file-alt"></i>
+                        Ordenanza
+                        <span class="required">*</span>
+                    </label>
+                    <select name="ordenanza_id" id="select-ordenanza" class="form-select" required>
+                        <option value=""></option>
+                        {% for ordenanza in ordenanzas %}
+                            <option value="{{ ordenanza.id }}">
+                                N° {{ ordenanza.numero }} / 
+                                {% if ordenanza.fecha_modificacion %}
+                                    {{ ordenanza.fecha_modificacion.year }}
+                                {% else %}
+                                    {{ ordenanza.fecha_publicacion.year }}
+                                {% endif %}
+                                {% if ordenanza.categoria %}
+                                    - {{ ordenanza.categoria.nombre }}
+                                {% endif %}
+                                {% if ordenanza.titulo %}
+                                    : {{ ordenanza.titulo|truncatechars:60 }}
+                                {% endif %}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <span class="input-hint">
+                        <i class="fas fa-info-circle"></i>
+                        {{ ordenanzas|length }} ordenanza{{ ordenanzas|length|pluralize }} vigente{{ ordenanzas|length|pluralize }} disponible{{ ordenanzas|length|pluralize }}
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-question-circle"></i>
+                        Acción a realizar
+                        <span class="required">*</span>
+                    </label>
+                    <div class="action-options">
+                        <div class="action-option" data-action="crear_modificacion">
+                            <input type="radio" name="accion" id="accion_modificar" value="crear_modificacion" required>
+                            <div class="action-card">
+                                <div class="action-icon">
+                                    <i class="fas fa-code-branch"></i>
+                                </div>
+                                <div class="action-info">
+                                    <h3>Crear Modificación</h3>
+                                    <p>Crea una nueva versión de la ordenanza. La ordenanza original quedará como versión anterior.</p>
+                                    <span class="action-badge">Nueva versión</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-option" data-action="modificar_actual">
+                            <input type="radio" name="accion" id="accion_modificar_actual" value="modificar_actual">
+                            <div class="action-card">
+                                <div class="action-icon">
+                                    <i class="fas fa-pen"></i>
+                                </div>
+                                <div class="action-info">
+                                    <h3>Modificar Actual</h3>
+                                    <p>Edita directamente la ordenanza actual sin crear una nueva versión.</p>
+                                    <span class="action-badge">Edición directa</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit" id="btnSubmit" disabled>
+                        <i class="fas fa-arrow-right"></i>
+                        <span>Continuar</span>
+                    </button>
+                    <a href="{% url 'panel_admin' %}" class="btn-cancel">
+                        <i class="fas fa-times"></i>
+                        <span>Cancelar</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Información adicional -->
+        <div class="info-selection">
+            <div class="info-tip">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                    <strong>¿Cuál es la diferencia?</strong>
+                    <p><strong>Crear Modificación:</strong> Crea una nueva ordenanza que reemplaza a la actual. Ideal para cambios importantes que requieren trazabilidad.</p>
+                    <p><strong>Modificar Actual:</strong> Edita la ordenanza directamente. Útil para correcciones menores o actualizaciones de documentos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block estilo3_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/seleccionar_ordenanza.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+{% endblock %}
+
+{% block scripts_extra_3 %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+<script src="{% static 'js/seleccionar_ordenanza.js' %}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const selectOrdenanza = document.getElementById('select-ordenanza');
+        const radioButtons = document.querySelectorAll('input[name="accion"]');
+        const btnSubmit = document.getElementById('btnSubmit');
+        
+        // Función para verificar si el formulario está completo
+        function checkFormComplete() {
+            const ordenanzaSelected = selectOrdenanza.value && selectOrdenanza.value !== '';
+            const actionSelected = Array.from(radioButtons).some(radio => radio.checked);
+            
+            btnSubmit.disabled = !(ordenanzaSelected && actionSelected);
+            
+            // Resaltar opción seleccionada
+            radioButtons.forEach(radio => {
+                const option = radio.closest('.action-option');
+                if (radio.checked) {
+                    option.classList.add('selected');
+                } else {
+                    option.classList.remove('selected');
+                }
+            });
+        }
+        
+        // Evento para cambio de ordenanza (Select2)
+        $(selectOrdenanza).on('change', function() {
+            checkFormComplete();
+        });
+        
+        // Evento para cambio de acción
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', checkFormComplete);
+        });
+        
+        // Validación antes de enviar
+        btnSubmit.addEventListener('click', function(e) {
+            if (!selectOrdenanza.value) {
+                e.preventDefault();
+                mostrarNotificacion('Por favor, selecciona una ordenanza', 'error');
+                return;
+            }
+            
+            const actionSelected = Array.from(radioButtons).some(radio => radio.checked);
+            if (!actionSelected) {
+                e.preventDefault();
+                mostrarNotificacion('Por favor, selecciona una acción', 'error');
+                return;
+            }
+        });
+        
+        // Función para mostrar notificaciones
+        function mostrarNotificacion(mensaje, tipo = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${tipo}`;
+            notification.innerHTML = `
+                <i class="fas ${tipo === 'success' ? 'fa-check-circle' : tipo === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                <span>${mensaje}</span>
+            `;
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 20px;
+                background: ${tipo === 'success' ? '#338c33' : tipo === 'error' ? '#dc3545' : '#17a2b8'};
+                color: white;
+                border-radius: 8px;
+                font-family: 'Ubuntu', sans-serif;
+                font-size: 14px;
+                z-index: 9999;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                animation: slideIn 0.3s ease-out;
+            `;
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.remove();
+            }, 4000);
+        }
+        
+        // Animación de entrada
+        const selectionCard = document.querySelector('.selection-card');
+        if (selectionCard) {
+            selectionCard.style.animation = 'fadeInUp 0.6s ease-out';
+        }
+        
+        // Agregar estilos de animación
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from {
+                    transform: translateX(100%);
+                    opacity: 0;
+                }
+                to {
+                    transform: translateX(0);
+                    opacity: 1;
+                }
+            }
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+{% endblock %}

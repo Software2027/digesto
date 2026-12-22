@@ -1,0 +1,234 @@
+.header-admin {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+/* Top bar con información del usuario */
+.header-top {
+    background: linear-gradient(135deg, #1a472a 0%, #338c33 100%);
+    padding: 0.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header-top-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+.header-top-content i {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* Main header */
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 2rem;
+    background: #fff;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+/* Logo y título */
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+}
+
+.header-logo img {
+    height: 50px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+.header-logo img:hover {
+    transform: scale(1.05);
+}
+
+.header-title {
+    display: flex;
+    flex-direction: column;
+}
+
+.header-title h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color, #338c33);
+    margin: 0;
+    line-height: 1.3;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+.header-title p {
+    font-size: 0.7rem;
+    color: var(--text-gray, #666);
+    margin: 0;
+    font-family: 'Ubuntu', sans-serif;
+}
+
+/* Acciones del header */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Botón de cerrar sesión */
+.logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: var(--primary-color, #338c33);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    font-family: 'Ubuntu', sans-serif;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.logout-btn i {
+    font-size: 0.9rem;
+}
+
+.logout-btn:hover {
+    background: var(--primary-dark, #267326);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(51, 140, 51, 0.3);
+}
+
+/* Botón menú hamburguesa (solo visible en móvil) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--primary-color, #338c33);
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.menu-toggle:hover {
+    background: var(--primary-light, rgba(51, 140, 51, 0.1));
+    transform: scale(1.05);
+}
+
+/* Menú responsive (para móviles) */
+@media (max-width: 768px) {
+    .header-top {
+        padding: 0.4rem 1rem;
+    }
+    
+    .header-top-content {
+        font-size: 0.75rem;
+    }
+    
+    .header-main {
+        padding: 0.6rem 1rem;
+        position: relative;
+    }
+    
+    .header-logo {
+        flex: 1;
+    }
+    
+    .header-logo img {
+        height: 40px;
+    }
+    
+    .header-title h2 {
+        font-size: 0.9rem;
+    }
+    
+    .header-title p {
+        font-size: 0.6rem;
+    }
+    
+    .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .logout-btn {
+        position: absolute;
+        top: 100%;
+        right: 1rem;
+        background: #fff;
+        color: var(--primary-color, #338c33);
+        border: 2px solid var(--primary-color, #338c33);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        z-index: 1001;
+        display: none;
+        white-space: nowrap;
+    }
+    
+    .logout-btn i {
+        color: var(--primary-color, #338c33);
+    }
+    
+    .logout-btn:hover {
+        background: var(--primary-color, #338c33);
+        color: #fff;
+    }
+    
+    .logout-btn:hover i {
+        color: #fff;
+    }
+    
+    /* Mostrar el botón cuando está activo */
+    .logout-btn.active {
+        display: inline-flex;
+        animation: slideDown 0.3s ease-out;
+    }
+    
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .header-logo img {
+        height: 35px;
+    }
+    
+    .header-title h2 {
+        font-size: 0.8rem;
+    }
+    
+    .header-title p {
+        font-size: 0.55rem;
+    }
+    
+    .logout-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+}

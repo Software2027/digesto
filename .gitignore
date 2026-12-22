@@ -1,0 +1,34 @@
+# Entorno virtual
+venv/
+.venv/
+env/
+ENV/
+
+# Archivos de migración de Django (se conserva __init__.py para que Django reconozca la carpeta)
+**/migrations/*.py
+!**/migrations/__init__.py
+**/migrations/*.pyc
+
+# Caché y compilados de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Variables de entorno y secretos
+.env
+.env.*
+
+# Base de datos local y logs
+*.sqlite3
+db.sqlite3
+*.log
+
+# Archivos estáticos compilados y multimedia subida por usuarios
+staticfiles/
+media/
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

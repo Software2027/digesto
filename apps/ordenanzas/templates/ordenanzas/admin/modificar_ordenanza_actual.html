@@ -1,0 +1,291 @@
+{% extends "base/base_estilo3.html" %}
+{% load static %}
+
+{% block contenido_estilo1 %}
+{% include 'mensajes.html' %}
+
+<!-- Hero Section -->
+<div class="hero-modificar">
+    <div class="hero-modificar-overlay"></div>
+    <div class="hero-modificar-content">
+        <div class="hero-badge">
+            <i class="fas fa-edit"></i> Panel de Administración
+        </div>
+        <h1 class="hero-title">
+            Modificar <span class="highlight">Ordenanza</span>
+        </h1>
+        <p class="hero-description">
+            Edita directamente la ordenanza N° {{ ordenanza.numero }}
+        </p>
+    </div>
+</div>
+
+<!-- Formulario -->
+<section class="form-section">
+    <div class="container-form">
+        <div class="form-card">
+            <div class="form-header">
+                <div class="form-header-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h2>Datos de la Ordenanza</h2>
+                <p>Modifica los campos que necesites actualizar</p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" id="modificarForm">
+                {% csrf_token %}
+                
+                <div class="form-grid">
+                    <!-- Columna Izquierda -->
+                    <div class="form-column">
+                        <div class="input-group">
+                            <label for="{{ form.numero.id_for_label }}">
+                                <i class="fas fa-hashtag"></i>
+                                Número de Ordenanza
+                            </label>
+                            <input type="text" class="form-input" value="{{ ordenanza.numero }}" disabled>
+                            <span class="input-hint">El número de ordenanza no se puede modificar</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="{{ form.titulo.id_for_label }}">
+                                <i class="fas fa-heading"></i>
+                                Título
+                            </label>
+                            {{ form.titulo }}
+                            {% if form.titulo.errors %}
+                                <div class="error-message">
+                                    {% for error in form.titulo.errors %}
+                                        <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <span class="input-hint">Título descriptivo de la ordenanza</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="{{ form.descripcion.id_for_label }}">
+                                <i class="fas fa-align-left"></i>
+                                Descripción
+                            </label>
+                            {{ form.descripcion }}
+                            {% if form.descripcion.errors %}
+                                <div class="error-message">
+                                    {% for error in form.descripcion.errors %}
+                                        <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <span class="input-hint">Descripción detallada de la ordenanza</span>
+                        </div>
+
+                        <div class="input-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="vigente" {% if ordenanza.vigente %}checked{% endif %}>
+                                <span>Ordenanza Vigente</span>
+                            </label>
+                            <span class="input-hint">Marca esta opción si la ordenanza está vigente</span>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha -->
+                    <div class="form-column">
+                        <div class="input-group">
+                            <label for="{{ form.categoria.id_for_label }}">
+                                <i class="fas fa-tag"></i>
+                                Categoría
+                            </label>
+                            {{ form.categoria }}
+                            {% if form.categoria.errors %}
+                                <div class="error-message">
+                                    {% for error in form.categoria.errors %}
+                                        <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <span class="input-hint">Clasificación temática de la ordenanza</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="{{ form.fecha_sancion.id_for_label }}">
+                                <i class="fas fa-calendar-check"></i>
+                                Fecha de Sanción
+                            </label>
+                            <input type="date" class="form-input" value="{{ ordenanza.fecha_publicacion|date:'Y-m-d' }}" disabled>
+                            <span class="input-hint">La fecha de sanción no se puede modificar</span>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="{{ form.fecha_vencimiento.id_for_label }}">
+                                <i class="fas fa-calendar-times"></i>
+                                Fecha de Vencimiento
+                            </label>
+                            {{ form.fecha_vencimiento }}
+                            {% if form.fecha_vencimiento.errors %}
+                                <div class="error-message">
+                                    {% for error in form.fecha_vencimiento.errors %}
+                                        <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <span class="input-hint">Opcional - Solo si tiene fecha de vencimiento</span>
+                        </div>
+
+                        <div class="input-group file-group">
+                            <label for="{{ form.pdf.id_for_label }}">
+                                <i class="fas fa-file-pdf"></i>
+                                Documento PDF
+                            </label>
+                            <div class="file-upload-wrapper" id="pdf-wrapper">
+                                {{ form.pdf }}
+                                <div class="file-upload-preview">
+                                    <div class="file-preview-content">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span class="file-preview-text">
+                                            {% if ordenanza.pdf %}
+                                                <a href="/media/pdfs/{{ ordenanza.pdf }}" target="_blank" class="archivo-link">Ver PDF actual</a>
+                                            {% else %}
+                                                No hay archivo PDF cargado
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% if form.pdf.errors %}
+                                <div class="error-message">
+                                    {% for error in form.pdf.errors %}
+                                        <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <span class="input-hint">Sube un nuevo PDF para reemplazar el actual</span>
+                        </div>
+
+                        <div class="input-group file-group">
+                            <label for="{{ form.digitalizacion.id_for_label }}">
+                                <i class="fas fa-file-image"></i>
+                                Digitalización
+                            </label>
+                            <div class="file-upload-wrapper" id="digitalizacion-wrapper">
+                                {{ form.digitalizacion }}
+                                <div class="file-upload-preview">
+                                    <div class="file-preview-content">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <span class="file-preview-text">
+                                            {% if ordenanza.digitalizacion %}
+                                                <a href="/media/digitalizacion/{{ ordenanza.digitalizacion }}" target="_blank" class="archivo-link">Ver digitalización actual</a>
+                                            {% else %}
+                                                No hay archivo de digitalización cargado
+                                            {% endif %}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            {% if form.digitalizacion.errors %}
+                                <div class="error-message">
+                                    {% for error in form.digitalizacion.errors %}
+                                        <small><i class="fas fa-exclamation-circle"></i> {{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            <span class="input-hint">Opcional - Versión digitalizada del documento</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit" id="btnSubmit">
+                        <i class="fas fa-save"></i>
+                        <span>Guardar Cambios</span>
+                    </button>
+                    <a href="{% url 'panel_admin' %}" class="btn-cancel">
+                        <i class="fas fa-times"></i>
+                        <span>Cancelar</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block estilo3_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/modificar_ordenanza.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}
+
+{% block scripts_extra_3 %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Función para actualizar previsualización de archivos
+        function updateFilePreview(input, wrapperId) {
+            const wrapper = document.getElementById(wrapperId);
+            const previewContent = wrapper.querySelector('.file-preview-content');
+            const file = input.files[0];
+            
+            if (file) {
+                const fileName = file.name;
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                
+                previewContent.innerHTML = `
+                    <i class="fas fa-file-pdf" style="color: #338c33;"></i>
+                    <div class="file-info">
+                        <strong>${fileName.length > 40 ? fileName.substring(0, 40) + '...' : fileName}</strong>
+                        <small>${fileSize} MB</small>
+                    </div>
+                    <i class="fas fa-check-circle" style="color: #338c33;"></i>
+                `;
+                previewContent.style.background = '#e8f5e9';
+            } else {
+                const originalHtml = wrapper.getAttribute('data-original-html');
+                if (originalHtml) {
+                    previewContent.innerHTML = originalHtml;
+                }
+                previewContent.style.background = '';
+            }
+        }
+        
+        // Guardar HTML original de los previews
+        const pdfWrapper = document.getElementById('pdf-wrapper');
+        const digitalWrapper = document.getElementById('digitalizacion-wrapper');
+        
+        if (pdfWrapper) {
+            const pdfPreview = pdfWrapper.querySelector('.file-preview-content');
+            if (pdfPreview) {
+                pdfWrapper.setAttribute('data-original-html', pdfPreview.innerHTML);
+            }
+        }
+        
+        if (digitalWrapper) {
+            const digitalPreview = digitalWrapper.querySelector('.file-preview-content');
+            if (digitalPreview) {
+                digitalWrapper.setAttribute('data-original-html', digitalPreview.innerHTML);
+            }
+        }
+        
+        // Evento para el campo PDF
+        const pdfInput = document.getElementById('{{ form.pdf.id_for_label }}');
+        if (pdfInput) {
+            pdfInput.addEventListener('change', function() {
+                updateFilePreview(this, 'pdf-wrapper');
+            });
+        }
+        
+        // Evento para el campo Digitalización
+        const digitalInput = document.getElementById('{{ form.digitalizacion.id_for_label }}');
+        if (digitalInput) {
+            digitalInput.addEventListener('change', function() {
+                updateFilePreview(this, 'digitalizacion-wrapper');
+            });
+        }
+        
+        // Animación de entrada
+        const formCard = document.querySelector('.form-card');
+        if (formCard) {
+            formCard.style.animation = 'fadeInUp 0.6s ease-out';
+        }
+    });
+</script>
+{% endblock %}

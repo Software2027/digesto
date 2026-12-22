@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Digesto Municipal{% endblock %}</title>
+    {% load static %}
+    <link rel="icon" type="image/png" href="{% static 'IMG/Logo_Iso_color.png' %}">
+    <!-- CSS del Header/Footer Estilo 2 -->
+    <link rel="stylesheet" href="{% static 'css/headers/header_2.css' %}">
+    <link rel="stylesheet" href="{% static 'css/footers/footer_2.css' %}">
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mensajes.css' %}">
+    <!-- Archivos JS -->
+    <script src="{% static 'js/mensajes.js' %}"></script>
+    <!-- CSS adicional específico -->
+    {% block estilo2_extra_css %}{% endblock %}
+</head>
+<body>
+    {% include "headers/header_2.html" %}
+
+    {% block content_estilo2 %}{% endblock %}
+
+    {% include "footers/footer_2.html" %}
+    
+</body>
+</html>

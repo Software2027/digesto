@@ -1,0 +1,208 @@
+{% extends "base/base_estilo4.html" %}
+{% load static %}
+
+{% block header %}
+    {% include "headers/header_admin.html" %}
+{% endblock %}
+
+{% block contenido_estilo4 %}
+{% include 'mensajes.html' %}
+
+<!-- Hero Section para Panel Admin -->
+<div class="hero-admin">
+    <div class="hero-admin-overlay"></div>
+    <div class="hero-admin-content">
+        <div class="hero-badge">
+            <i class="fas fa-user-shield"></i> Panel de Administración
+        </div>
+        <h1 class="hero-title">
+            Bienvenido, <span class="highlight">
+                {% if user.nombre %}
+                    {{ user.nombre }}
+                {% elif user.email %}
+                    {{ user.email|slice:":30" }}
+                {% else %}
+                    Administrador
+                {% endif %}
+            </span>
+        </h1>
+        <p class="hero-description">
+            Gestiona las ordenanzas municipales de manera eficiente. Desde aquí puedes crear nuevas ordenanzas, 
+            modificar existentes y administrar el digesto municipal.
+        </p>
+    </div>
+</div>
+
+<!-- Sección de Estadísticas Rápidas -->
+<section class="stats-admin">
+    <div class="container-admin">
+        <div class="stats-grid">
+            <div class="stat-card-admin total">
+                <div class="stat-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ total_ordenanzas|default:"0" }}</span>
+                    <span class="stat-label">Total Ordenanzas</span>
+                </div>
+            </div>
+            <div class="stat-card-admin vigentes">
+                <div class="stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ vigentes_ordenanzas|default:"0" }}</span>
+                    <span class="stat-label">Vigentes</span>
+                </div>
+            </div>
+            <div class="stat-card-admin no-vigentes">
+                <div class="stat-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ no_vigentes_ordenanzas|default:"0" }}</span>
+                    <span class="stat-label">No Vigentes</span>
+                </div>
+            </div>
+            <div class="stat-card-admin categorias">
+                <div class="stat-icon">
+                    <i class="fas fa-tags"></i>
+                </div>
+                <div class="stat-info">
+                    <span class="stat-number">{{ total_categorias|default:"0" }}</span>
+                    <span class="stat-label">Categorías</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Sección de Módulos -->
+<section class="modules-section">
+    <div class="container-admin">
+        <div class="section-header">
+            <div class="section-icon">
+                <i class="fas fa-cubes"></i>
+            </div>
+            <h2>Módulos de <span class="highlight">Gestión</span></h2>
+            <p class="section-subtitle">Selecciona una opción para comenzar</p>
+        </div>
+        
+        <div class="modules-grid">
+            <!-- Módulo: Crear Ordenanza -->
+            <a href="{% url 'crear_ordenanza' %}" class="module-card">
+                <div class="module-icon">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+                <div class="module-content">
+                    <h3>Crear Ordenanza</h3>
+                    <p>Registra una nueva ordenanza en el sistema. Completa todos los campos requeridos y adjunta los documentos oficiales.</p>
+                    <div class="module-footer">
+                        <span class="btn-module">Crear nueva <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Módulo: Modificar Ordenanza -->
+            <a href="{% url 'seleccionar_ordenanza' %}" class="module-card">
+                <div class="module-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <div class="module-content">
+                    <h3>Modificar Ordenanza</h3>
+                    <p>Actualiza o modifica ordenanzas existentes. Gestiona versiones, estados y documentos asociados.</p>
+                    <div class="module-footer">
+                        <span class="btn-module">Modificar <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- Módulo: Listado de Ordenanzas -->
+            <a href="{% url 'listado_ordenanzas_admin' %}" class="module-card">
+                <div class="module-icon">
+                    <i class="fas fa-list-ul"></i>
+                </div>
+                <div class="module-content">
+                    <h3>Listado de Ordenanzas</h3>
+                    <p>Visualiza y gestiona todas las ordenanzas registradas. Filtra por estado, categoría y realiza búsquedas.</p>
+                    <div class="module-footer">
+                        <span class="btn-module">Ver listado <i class="fas fa-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Sección de Información Adicional -->
+<section class="info-admin">
+    <div class="container-admin">
+        <div class="info-card-admin">
+            <div class="info-icon-admin">
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <div class="info-content">
+                <h3>Consejos para Administradores</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Verifica siempre los datos antes de guardar una ordenanza</li>
+                    <li><i class="fas fa-check-circle"></i> Asegúrate de que los archivos PDF sean legibles y estén completos</li>
+                    <li><i class="fas fa-check-circle"></i> Utiliza el historial de versiones para mantener trazabilidad</li>
+                    <li><i class="fas fa-check-circle"></i> Revisa periódicamente las ordenanzas que están por vencer</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="info-card-admin">
+            <div class="info-icon-admin">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <div class="info-content">
+                <h3>Actividad Reciente</h3>
+                <div class="recent-activity" id="recent-activity">
+                    <p class="loading">Cargando actividad...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block estilo4_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/panel_admin.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}
+
+{% block scripts_extra_4 %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Animación de entrada para las tarjetas
+        const cards = document.querySelectorAll('.module-card');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            card.classList.add('animate');
+        });
+        
+        // Cargar actividad reciente
+        function cargarActividadReciente() {
+            const actividadContainer = document.getElementById('recent-activity');
+            if (actividadContainer) {
+                setTimeout(() => {
+                    actividadContainer.innerHTML = `
+                        <div class="activity-item">
+                            <i class="fas fa-info-circle"></i>
+                            <div>
+                                <strong>Bienvenido al panel de administración</strong>
+                                <p>Comienza a gestionar las ordenanzas desde los módulos superiores</p>
+                            </div>
+                        </div>
+                    `;
+                }, 100);
+            }
+        }
+        
+        cargarActividadReciente();
+    });
+</script>
+{% endblock %}

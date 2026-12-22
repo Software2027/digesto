@@ -1,0 +1,191 @@
+{% extends "base/base_estilo1.html" %}
+{% load static %}
+{% get_media_prefix as MEDIA_URL %}
+
+{% block contenido_estilo1 %}
+
+<!-- Hero Section para Ordenanza -->
+<div class="hero-ordenanza" style="background-image: url('{% static 'IMG/fondo-ordenanza.jpg' %}')">
+    <div class="hero-ordenanza-overlay"></div>
+    <div class="hero-ordenanza-content">
+        <div class="hero-badge">
+            <i class="fas fa-gavel"></i> Ordenanza Municipal
+        </div>
+        <h1 class="hero-title">
+            N° {{numero_completo}}
+        </h1>
+        <div class="estado-badge-large">
+            {% if ordenanza.vigente %}
+                <span class="estado-vigente-large">
+                    <i class="fas fa-check-circle"></i> Vigente
+                </span>
+            {% else %}
+                <span class="estado-no-vigente-large">
+                    <i class="fas fa-times-circle"></i> No Vigente
+                </span>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Contenido Principal -->
+<section class="ordenanza-content">
+    <div class="container-ordenanza">
+        
+        <!-- Título de la ordenanza -->
+        <div class="titulo-ordenanza">
+            <h2>{{ ordenanza.titulo }}</h2>
+        </div>
+        
+        <!-- Grid de información -->
+        <div class="info-grid-ordenanza">
+            <!-- Fecha -->
+            <div class="info-card-ordenanza">
+                <div class="info-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="info-text">
+                    <h3>Fecha</h3>
+                    <p>
+                        {% if ordenanza.fecha_modificacion %}
+                            Modificada: {{ ordenanza.fecha_modificacion|date:"d/m/Y" }}
+                        {% else %}
+                            Sancionada: {{ ordenanza.fecha_publicacion|date:"d/m/Y" }}
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Categoría -->
+            <div class="info-card-ordenanza">
+                <div class="info-icon">
+                    <i class="fas fa-tag"></i>
+                </div>
+                <div class="info-text">
+                    <h3>Categoría</h3>
+                    <p>{{ ordenanza.categoria.nombre|default:"Sin categoría" }}</p>
+                </div>
+            </div>
+            
+            <!-- Estado -->
+            <div class="info-card-ordenanza">
+                <div class="info-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <div class="info-text">
+                    <h3>Estado</h3>
+                    <p>
+                        {% if ordenanza.vigente %}
+                            <span class="estado-text-vigente">Vigente</span>
+                        {% else %}
+                            <span class="estado-text-no-vigente">No Vigente</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Descripción -->
+        <div class="descripcion-ordenanza">
+            <div class="section-header">
+                <i class="fas fa-align-left"></i>
+                <h3>Descripción</h3>
+            </div>
+            <div class="descripcion-content">
+                <p>{{ ordenanza.descripcion }}</p>
+            </div>
+        </div>
+        
+        <!-- Archivos -->
+        <div class="archivos-ordenanza">
+            <div class="section-header">
+                <i class="fas fa-file-alt"></i>
+                <h3>Documentos Oficiales</h3>
+            </div>
+            
+            <div class="archivos-grid">
+                {% if ordenanza.pdf %}
+                <a href="/media/pdfs/{{ ordenanza.pdf }}" target="_blank" class="archivo-card">
+                    <div class="archivo-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="archivo-info">
+                        <h4>PDF de la Ordenanza</h4>
+                        <p>Documento oficial completo</p>
+                        <span class="archivo-tamaño">
+                            <i class="fas fa-download"></i> Descargar PDF
+                        </span>
+                    </div>
+                </a>
+                {% endif %}
+                
+                {% if ordenanza.digitalizacion %}
+                <a href="/media/digitalizacion/{{ ordenanza.digitalizacion }}" target="_blank" class="archivo-card">
+                    <div class="archivo-icon">
+                        <i class="fas fa-file-image"></i>
+                    </div>
+                    <div class="archivo-info">
+                        <h4>Digitalización</h4>
+                        <p>Versión digitalizada del documento</p>
+                        <span class="archivo-tamaño">
+                            <i class="fas fa-download"></i> Descargar
+                        </span>
+                    </div>
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Ordenanza derivada -->
+        {% if ordenanza.reemplaza_a %}
+        <div class="ordenanza-derivada">
+            <div class="section-header">
+                <i class="fas fa-code-branch"></i>
+                <h3>Ordenanza que reemplaza</h3>
+            </div>
+            <div class="derivada-card">
+                <div class="derivada-icon">
+                    <i class="fas fa-gavel"></i>
+                </div>
+                <div class="derivada-info">
+                    <h4>Esta ordenanza reemplaza a:</h4>
+                    <a href="{% url 'ordenanza' ordenanza.reemplaza_a.id %}" class="derivada-link">
+                        Ordenanza N° 
+                        {% if ordenanza.reemplaza_a.categoria %}
+                            {{ ordenanza.reemplaza_a.numero }} / 
+                            {% if ordenanza.reemplaza_a.fecha_modificacion %}
+                                {{ ordenanza.reemplaza_a.fecha_modificacion.year }}
+                            {% else %}
+                                {{ ordenanza.reemplaza_a.fecha_publicacion.year }}
+                            {% endif %}
+                            - {{ ordenanza.reemplaza_a.categoria.nombre }}
+                        {% else %}
+                            {{ ordenanza.reemplaza_a.numero }}
+                        {% endif %}
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Botones de navegación -->
+        <div class="nav-buttons">
+            <a href="javascript:history.back()" class="btn-secondary">
+                <i class="fas fa-arrow-left"></i> Volver atrás
+            </a>
+            <a href="{% url 'inicio' %}" class="btn-primary">
+                <i class="fas fa-home"></i> Nueva búsqueda
+            </a>
+        </div>
+        
+    </div>
+</section>
+
+{% endblock %}
+
+{% block estilo1_css_extra %}
+<link rel="stylesheet" href="{% static 'css/pages/ordenanza.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+{% endblock %}

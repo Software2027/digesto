@@ -1,0 +1,56 @@
+/* HEADER - Verde con logo a la izquierda y texto a la derecha */
+header {
+    background-color: #338C33;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0.8rem 2rem;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+/* Imagen del logo */
+.block-heder-1 img {
+    height: 55px;
+    transition: transform 0.3s ease;
+    padding: 5px;
+}
+
+.block-heder-1 img:hover {
+    transform: scale(1.05);
+}
+
+/* Título */
+.block-header-2 h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    text-align: right;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* Responsive: mantener los bloques en una línea pero adaptables */
+@media (max-width: 768px) {
+    header {
+        padding: 1rem;
+    }
+
+    .block-heder-1,
+    .block-header-2 {
+        /*flex: 1 1 45%;*/
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+    }
+
+    .block-header-2 h1 {
+        display: none;
+    }
+
+    .block-heder-1 img {
+        height: 45px;
+    }
+}

@@ -1,0 +1,29 @@
+{% load static %}
+<header class="header-estilo1">
+    <div class="fila-header-1">
+        <h1>Municipalidad de Malagueño</h1>
+    </div>
+    <div class="fila-header-2">
+        <div class="block-header-1">
+            <a href="javascript:history.back()" class="btn-volver">
+                <img class="logo-img" src="{% static 'IMG/Logo_Iso_color.png' %}" alt="Logo">
+            </a>    
+            <h2>Concejo Deliberante de Malagueño</h2>
+        </div>
+        <div class="block-header-2">
+            <!-- Botón hamburguesa -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Menú">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="navbar" id="navbar">
+            <ul class="nav-lista">
+                <li><a href="{% url 'inicio' %}">Inicio</a></li>
+                <li><a href="{% url 'busqueda_avanzada' %}">Búsqueda Avanzada</a></li>
+                <li><a href="{% url 'login' %}">Iniciar Sesión</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+

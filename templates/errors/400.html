@@ -1,0 +1,23 @@
+{% extends 'errors/base_error.html' %}
+
+{% block title %}Solicitud Incorrecta (400) - Municipalidad de Malagueño{% endblock %}
+
+{% block icon_bg %}#ffedd5{% endblock %}
+{% block icon_color %}#ea580c{% endblock %}
+{% block icon_shadow %}rgba(234, 88, 12, 0.12){% endblock %}
+{% block badge_bg %}#fff7ed{% endblock %}
+{% block badge_color %}#c2410c{% endblock %}
+{% block badge_border %}#fed7aa{% endblock %}
+
+{% block error_icon %}<i class="fa-solid fa-triangle-exclamation"></i>{% endblock %}
+{% block error_badge %}Código 400 &bull; Solicitud Incorrecta{% endblock %}
+{% block error_title %}No pudimos procesar tu solicitud{% endblock %}
+{% block error_description %}
+    La petición enviada contiene datos inválidos o un formato incorrecto. Verificá la dirección o volvé a intentar desde la página principal del Digesto.
+{% endblock %}
+
+{% block error_actions %}
+    <a href="/" class="btn btn-primary">
+        <i class="fa-solid fa-house"></i> Ir al Inicio del Digesto
+    </a>
+{% endblock %}

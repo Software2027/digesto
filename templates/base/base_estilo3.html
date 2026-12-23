@@ -1,43 +1,72 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Digesto Municipal{% endblock %}</title>
-    {% load static %}
-    <link rel="icon" type="image/png" href="{% static 'IMG/Logo_Iso_color.png' %}">
-    <!-- CSS del Header/Footer Estilo 2 -->
-    <link rel="stylesheet" href="{% static 'css/headers/header_1.css' %}">
-    <link rel="stylesheet" href="{% static 'css/footers/footer_2.css' %}">
+    <title>{% block title %}Panel Administrativo - Digesto Municipal{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'IMG/logo_iso_municipalidad.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
     <link rel="stylesheet" href="{% static 'css/mensajes.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pages/panel_admin.css' %}">
     <!-- Para Select2 -->
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Archivos JS -->
-     {% block scripts_extra_3 %}{% endblock %}
+    {% block scripts_extra_3 %}{% endblock %}
     <script src="{% static 'js/mensajes.js' %}"></script>
     <script src="{% static 'js/confirmacion.js' %}"></script>
-
-    
     <!-- CSS adicional específico -->
     {% block estilo3_css_extra %}{% endblock %}
 </head>
 <body>
 
-    <div class="contenedor">
+    <div class="admin-layout">
+        {% include "includes/sidebar_admin.html" %}
 
-        {% include "headers/header_sin_navbar.html" %}
+        <div class="main-wrapper">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="topbar-breadcrumb">
+                        {% block breadcrumb_admin %}
+                            <i class="fa-solid fa-table-columns"></i> Panel de Administración
+                        {% endblock %}
+                    </div>
+                </div>
+                <div class="section-badge">
+                    <i class="fa-solid fa-shield-halved"></i> Digesto Municipal
+                </div>
+            </header>
 
-
-        <main class="contenido-estilo1">
-            {% block contenido_estilo1 %}{% endblock %}
-        </main>
-    
-        {% include "footers/footer_2.html" %}
+            <main class="main-content">
+                {% block contenido_estilo1 %}{% endblock %}
+            </main>
+        </div>
     </div>
 
+    <script>
+        (function () {
+            const sidebar = document.getElementById('adminSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const menuToggle = document.getElementById('menuToggle');
+
+            function toggleSidebar() {
+                if (sidebar) sidebar.classList.toggle('open');
+                if (overlay) overlay.classList.toggle('open');
+            }
+
+            if (menuToggle) menuToggle.addEventListener('click', toggleSidebar);
+            if (overlay) overlay.addEventListener('click', toggleSidebar);
+        })();
+    </script>
+
+    {% block scripts_bottom %}{% endblock %}
 </body>
 </html>

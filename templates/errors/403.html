@@ -1,0 +1,26 @@
+{% extends 'errors/base_error.html' %}
+
+{% block title %}Acceso Denegado (403) - Municipalidad de Malagueño{% endblock %}
+
+{% block icon_bg %}#fee2e2{% endblock %}
+{% block icon_color %}#dc2626{% endblock %}
+{% block icon_shadow %}rgba(220, 38, 38, 0.12){% endblock %}
+{% block badge_bg %}#fef2f2{% endblock %}
+{% block badge_color %}#b91c1c{% endblock %}
+{% block badge_border %}#fecaca{% endblock %}
+
+{% block error_icon %}<i class="fa-solid fa-shield-halved"></i>{% endblock %}
+{% block error_badge %}Código 403 &bull; Acceso Denegado{% endblock %}
+{% block error_title %}No tenés permisos para ver esta sección{% endblock %}
+{% block error_description %}
+    Esta área está restringida o requiere autorización. Si sos personal autorizado, iniciá sesión con tu cuenta o regresá al portal público del Digesto.
+{% endblock %}
+
+{% block error_actions %}
+    <a href="/usuarios/login/" class="btn btn-secondary">
+        <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+    </a>
+    <a href="/" class="btn btn-primary">
+        <i class="fa-solid fa-house"></i> Ir al Inicio del Digesto
+    </a>
+{% endblock %}

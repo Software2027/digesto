@@ -1,0 +1,280 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Error - Municipalidad de Malagueño{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'IMG/logo_iso_municipalidad.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #1b6b2f;
+            --color-primary-dark: #124d21;
+            --color-primary-light: #eaf5eb;
+            --color-text-main: #1e293b;
+            --color-text-muted: #64748b;
+            --color-bg: #f4f8f4;
+            --color-white: #ffffff;
+            --radius-xl: 20px;
+            --radius-full: 9999px;
+            --shadow-card: 0 12px 36px rgba(27, 107, 47, 0.08);
+            --icon-bg: {% block icon_bg %}#fef3c7{% endblock %};
+            --icon-color: {% block icon_color %}#d97706{% endblock %};
+            --icon-shadow: {% block icon_shadow %}rgba(217, 119, 6, 0.12){% endblock %};
+            --badge-bg: {% block badge_bg %}#fefce8{% endblock %};
+            --badge-color: {% block badge_color %}#b45309{% endblock %};
+            --badge-border: {% block badge_border %}#fde68a{% endblock %};
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .error-card {
+            background-color: var(--color-white);
+            border: 1px solid #d1e7d2;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-card);
+            max-width: 620px;
+            width: 100%;
+            padding: 3rem 2.25rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .error-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #1b6b2f 0%, #2ecc71 50%, #fce080 100%);
+        }
+
+        .error-brand {
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-brand img {
+            max-height: 52px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .error-icon-box {
+            width: 84px;
+            height: 84px;
+            background-color: var(--icon-bg);
+            color: var(--icon-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2.5rem;
+            box-shadow: 0 4px 14px var(--icon-shadow);
+        }
+
+        .error-code-badge {
+            display: inline-block;
+            background-color: var(--badge-bg);
+            color: var(--badge-color);
+            border: 1px solid var(--badge-border);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            padding: 0.3rem 0.85rem;
+            border-radius: var(--radius-full);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .error-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #0f3c19;
+            margin-bottom: 0.85rem;
+            line-height: 1.25;
+        }
+
+        .error-description {
+            font-size: 0.975rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+            margin-bottom: 1.75rem;
+        }
+
+        .error-quick-links {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .error-quick-links__title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .error-quick-links__grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        @media (max-width: 480px) {
+            .error-quick-links__grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quick-link-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-primary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .quick-link-item:hover {
+            background-color: var(--color-primary-light);
+            color: var(--color-primary-dark);
+        }
+
+        .quick-link-item i {
+            font-size: 0.85rem;
+        }
+
+        .error-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        @media (min-width: 480px) {
+            .error-actions {
+                flex-direction: row;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.925rem;
+            font-weight: 700;
+            padding: 0.75rem 1.6rem;
+            border-radius: 10px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: 1.5px solid var(--color-primary);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-dark);
+            border-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(27, 107, 47, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border: 1.5px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-primary-light);
+            border-color: var(--color-primary);
+            color: var(--color-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .error-footer {
+            margin-top: 2rem;
+            font-size: 0.775rem;
+            color: #94a3b8;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="error-card">
+        <div class="error-brand">
+            <img src="{% static 'IMG/Logo_Iso_color.png' %}" alt="Municipalidad de Malagueño" onerror="this.style.display='none';">
+        </div>
+
+        <div class="error-icon-box">
+            {% block error_icon %}<i class="fa-solid fa-circle-exclamation"></i>{% endblock %}
+        </div>
+
+        <span class="error-code-badge">{% block error_badge %}Error{% endblock %}</span>
+        <h1 class="error-title">{% block error_title %}Ocurrió un error{% endblock %}</h1>
+        <p class="error-description">
+            {% block error_description %}{% endblock %}
+        </p>
+
+        {% block extra_content %}{% endblock %}
+
+        <div class="error-actions">
+            {% block error_actions %}
+            <a href="/" class="btn btn-primary">
+                <i class="fa-solid fa-house"></i> Ir al Inicio del Digesto
+            </a>
+            {% endblock %}
+        </div>
+    </main>
+
+    <footer class="error-footer">
+        &copy; Municipalidad de Malagueño &bull; Digesto Municipal
+    </footer>
+
+</body>
+</html>

@@ -39,6 +39,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'apps.ordenanzas.middleware.VencimientoOrdenanzasMiddleware',
+    'apps.ordenanzas.middleware.RegistroVisitasMiddleware',
 ]
 
 ROOT_URLCONF = 'core.urls'

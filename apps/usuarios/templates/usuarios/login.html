@@ -1,63 +1,150 @@
-{% extends "base/base_estilo2.html" %}
 {% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso al Sistema · Digesto Municipal</title>
+    <link rel="icon" type="image/png" href="{% static 'IMG/logo_iso_municipalidad.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="{% static 'css/pages/login.css' %}">
+</head>
+<body>
+    <div class="login-shell">
+        <section class="login-carousel-pane" aria-label="Galería institucional">
+            <div class="login-slide is-active" style="background-image: url('{% static "IMG/municipalidad.jpg" %}');"></div>
+            <div class="login-slide" style="background-image: url('{% static "IMG/Malagueño-desde-arriba.JPG" %}');"></div>
+            <div class="login-slide" style="background-image: url('{% static "IMG/estacion_1.jpg" %}');"></div>
+            <div class="login-slide" style="background-image: url('{% static "IMG/horno_1.jpg" %}');"></div>
+            <div class="login-slide" style="background-image: url('{% static "IMG/iglesia.jpg" %}');"></div>
+            <div class="login-slide" style="background-image: url('{% static "IMG/iglesia_palaza.jpg" %}');"></div>
 
-{% block content_estilo2 %}
-    {% include 'mensajes.html' %}
+            <div class="login-carousel-overlay"></div>
 
-    <main>
-        <div class="block-main-1">
-            <img src="{% static 'IMG/malagueño_desde_arriba.JPG' %}" alt="IMAGEN_DE_MALAGUENO">
-        </div>
-        <div class="block-main-2">
-            <div class="login">
+            <div class="login-carousel-content">
+                <div class="login-carousel-pill">
+                    <i class="fa-solid fa-landmark"></i> MUNICIPALIDAD DE MALAGUEÑO
+                </div>
+                <h2>Digesto Municipal de Malagueño</h2>
+            </div>
+        </section>
 
-                <div class="container-main-1">
-                    <div class="fila-main-1">
-                        <h2>BIENVENIDO</h2>
+        <main class="login-form-pane">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-logo-box">
+                        <img src="{% static 'IMG/logo_iso_municipalidad.png' %}" alt="Municipalidad de Malagueño">
                     </div>
-                    <div class="fila-main-2">
-                        <img src=" {% static 'IMG/agregar-usuario.png' %}" alt="AGREGAR_USUARIO">
+                    <h1 class="login-title">MALAGUEÑO</h1>
+                    <p class="login-subtitle">Administración del Digesto Municipal</p>
+                    <div class="version-badge">
+                        <i class="fa-solid fa-shield-halved"></i> ACCESO SEGURO
                     </div>
+                    <p class="login-auth-note">Acceso para personal autorizado</p>
                 </div>
 
-                <div class="container-main-2">
-
-                    <div class="fila-main-3">
-                        <h1>Inicio de Sesión</h1>
-                    </div>
+                <div class="login-body">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="login-alert alert-{{ message.tags|default:'info' }}">
+                                <div class="login-alert-content">
+                                    <i class="fa-solid {% if 'error' in message.tags %}fa-circle-exclamation{% elif 'warning' in message.tags %}fa-triangle-exclamation{% elif 'success' in message.tags %}fa-circle-check{% else %}fa-circle-info{% endif %}"></i>
+                                    <span>{{ message }}</span>
+                                </div>
+                                <button type="button" class="login-alert-close" onclick="this.parentElement.remove();" aria-label="Cerrar">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
 
                     <form method="POST" action="{% url 'login' %}">
                         {% csrf_token %}
 
-                        <div class="fila-main-4">
-                            <div class="block-main-3">
-                                <img src="{% static 'IMG/usuario.png' %}">
-                            </div>
-                            <div class="block-main-4">
-                                <input placeholder="Ingresa tu correo" type="email" name="email" value="{{ email|default:'' }}" >
+                        <div class="field">
+                            <label for="id_email">
+                                <i class="fa-solid fa-user"></i> Correo electrónico <span class="req-star">*</span>
+                            </label>
+                            <input
+                                type="email"
+                                name="email"
+                                id="id_email"
+                                value="{{ email|default:'' }}"
+                                placeholder="ej. usuario@malagueno.gob.ar"
+                                required
+                                autofocus
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label for="id_password">
+                                <i class="fa-solid fa-lock"></i> Contraseña <span class="req-star">*</span>
+                            </label>
+                            <div class="password-wrap">
+                                <input
+                                    type="password"
+                                    name="password"
+                                    id="id_password"
+                                    placeholder="••••••••"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    id="togglePassBtn"
+                                    class="toggle-pass-btn"
+                                    aria-label="Mostrar u ocultar contraseña"
+                                    title="Mostrar u ocultar contraseña"
+                                >
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
                             </div>
                         </div>
 
-                        <div class="fila-main-5">
-                            <div class="block-main-3">
-                                <img src="{% static 'IMG/cerraduras.png' %}">
-                            </div>
-                            <div class="block-main-5">
-                                <input type="password" placeholder="Ingresa tu contraseña" name="password">
-                            </div>
-                        </div>
-                                
-                        <div class="block-main-6">
-                                <button type="submit">Ingresar</button>
-                        </div>
+                        <button type="submit" class="login-btn-submit">
+                            <i class="fa-solid fa-right-to-bracket"></i> Ingresar a la plataforma
+                        </button>
                     </form>
 
+                    <div class="login-footer">
+                        Municipalidad de Malagueño · Digesto Municipal<br>
+                        <a href="{% url 'inicio' %}" class="login-back-link">
+                            <i class="fa-solid fa-arrow-left"></i> Volver al Portal Público
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </main>
-{% endblock %}
+        </main>
+    </div>
 
-{% block estilo2_extra_css %}
-<link rel="stylesheet" href="{% static 'css/pages/login.css' %}">
-{% endblock %}
+    <script>
+        // Carrusel automático de fondo con efecto Ken Burns
+        (function () {
+            const slides = document.querySelectorAll('.login-slide');
+            if (slides.length > 1) {
+                let current = 0;
+                setInterval(() => {
+                    slides[current].classList.remove('is-active');
+                    current = (current + 1) % slides.length;
+                    slides[current].classList.add('is-active');
+                }, 5500);
+            }
+        })();
+
+        // Mostrar u ocultar contraseña
+        document.getElementById('togglePassBtn')?.addEventListener('click', function () {
+            const input = document.getElementById('id_password');
+            const icon = this.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+    </script>
+</body>
+</html>

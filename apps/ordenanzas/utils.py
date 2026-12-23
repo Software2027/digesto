@@ -2,6 +2,8 @@ import unicodedata
 import re
 import os
 from django.conf import settings
+from django.core.cache import cache
+from django.utils import timezone
 
 def normalizar_nombre_archivo(nombre_original):
     nombre, extension = os.path.splitext(nombre_original)
@@ -51,3 +53,27 @@ def guardar_archivo_con_reemplazo(archivo_subido, nombre_anterior, carpeta_desti
 
     return nuevo_nombre
 
+
+
+def actualizar_ordenanzas_vencidas():
+    """Pasa a no vigente las ordenanzas cuya fecha de vencimiento ya pasó.
+
+    Usa caché diaria para ejecutar la actualización una sola vez por día.
+    """
+    from apps.ordenanzas.models import Ordenanza
+
+    hoy = timezone.localdate()
+    clave_cache = f"ordenanzas_vencidas_{hoy.isoformat()}"
+
+    if cache.get(clave_cache):
+        return 0
+
+    actualizadas = Ordenanza.objects.filter(
+        vigente=True,
+        fecha_vencimiento__isnull=False,
+        fecha_vencimiento__lt=hoy,
+    ).update(vigente=False)
+
+    # Guardar marca en caché por 24 horas para no repetir la consulta en cada petición
+    cache.set(clave_cache, True, timeout=60 * 60 * 24)
+    return actualizadas

@@ -35,6 +35,28 @@ class Ordenanza(models.Model):
         db_table = 'ordenanza'
 
 
+class VisitaSitio(models.Model):
+    """Registra visitas a las rutas públicas del digesto para estadísticas de tráfico."""
+
+    fecha = models.DateField(db_index=True)
+    ip_hash = models.CharField(max_length=64, db_index=True)
+    ruta = models.CharField(max_length=255)
+    ordenanza = models.ForeignKey(
+        Ordenanza,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='visitas',
+    )
+    creado_en = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.fecha} - {self.ruta}"
+
+    class Meta:
+        db_table = 'visita_sitio'
+
+
 
 
 

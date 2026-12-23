@@ -1,0 +1,26 @@
+{% extends 'errors/base_error.html' %}
+
+{% block title %}Error del Servidor (500) - Municipalidad de Malagueño{% endblock %}
+
+{% block icon_bg %}#fee2e2{% endblock %}
+{% block icon_color %}#b91c1c{% endblock %}
+{% block icon_shadow %}rgba(185, 28, 28, 0.14){% endblock %}
+{% block badge_bg %}#fef2f2{% endblock %}
+{% block badge_color %}#991b1b{% endblock %}
+{% block badge_border %}#fecaca{% endblock %}
+
+{% block error_icon %}<i class="fa-solid fa-server"></i>{% endblock %}
+{% block error_badge %}Código 500 &bull; Error Interno del Servidor{% endblock %}
+{% block error_title %}Ocurrió un inconveniente inesperado{% endblock %}
+{% block error_description %}
+    Estamos experimentando un problema técnico temporal al procesar tu solicitud. Podés intentar recargar la página en unos instantes o volver al inicio del Digesto.
+{% endblock %}
+
+{% block error_actions %}
+    <button type="button" class="btn btn-secondary" onclick="window.location.reload();">
+        <i class="fa-solid fa-rotate-right"></i> Reintentar
+    </button>
+    <a href="/" class="btn btn-primary">
+        <i class="fa-solid fa-house"></i> Ir al Inicio del Digesto
+    </a>
+{% endblock %}

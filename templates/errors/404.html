@@ -1,0 +1,38 @@
+{% extends 'errors/base_error.html' %}
+
+{% block title %}Página No Encontrada (404) - Municipalidad de Malagueño{% endblock %}
+
+{% block error_icon %}<i class="fa-solid fa-magnifying-glass-location"></i>{% endblock %}
+{% block error_badge %}Código 404 &bull; Página No Encontrada{% endblock %}
+{% block error_title %}No encontramos la página que buscás{% endblock %}
+{% block error_description %}
+    La dirección web ingresada no existe, ha cambiado de lugar o fue dada de baja. Podés volver a la página principal o utilizar el buscador del Digesto Municipal:
+{% endblock %}
+
+{% block extra_content %}
+<div class="error-quick-links">
+    <div class="error-quick-links__title">
+        <i class="fa-solid fa-compass"></i> Accesos recomendados
+    </div>
+    <div class="error-quick-links__grid">
+        <a href="/" class="quick-link-item">
+            <i class="fa-solid fa-house"></i> Inicio del Digesto
+        </a>
+        <a href="/busqueda_avanzada/" class="quick-link-item">
+            <i class="fa-solid fa-sliders"></i> Búsqueda Avanzada
+        </a>
+        <a href="/resultados/" class="quick-link-item">
+            <i class="fa-solid fa-file-lines"></i> Listado de Ordenanzas
+        </a>
+        <a href="/usuarios/login/" class="quick-link-item">
+            <i class="fa-solid fa-user-lock"></i> Acceso Administrativo
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block error_actions %}
+    <a href="/" class="btn btn-primary">
+        <i class="fa-solid fa-house"></i> Ir al Inicio del Digesto
+    </a>
+{% endblock %}
